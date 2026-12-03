@@ -124,16 +124,31 @@ starts with `FFmpegKit`, which shadows the class - qualify the call as
 `<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>` and don't add 32-bit
 `RuntimeIdentifiers` - no FFmpegKit variant or version restores `armeabi-v7a`/`x86` support.
 
-**iOS or macOS: crashes on a real device with `Could not find the type 'ObjCRuntime.__Registrar__'`.**
+**iOS or macOS: warning `FFMPEGKIT001`.** The FFmpeg 8.1.3 frameworks need iOS 15.0 and macOS 11.0,
+and the platform bindings warn when an app's `SupportedOSPlatformVersion` is lower. Raise it to at
+least that. An app that must keep supporting iOS 12.2-14.x or macOS 10.15 has to stay on
+`8.1.3.1`, whose iOS and macOS pins still carry FFmpeg 8.1.2. The Android binding uses the same
+code for its API 24 check, so one `<NoWarn>FFMPEGKIT001</NoWarn>` silences all three.
+
+**iOS on a real device, or macOS in Release: crashes with `Could not find the type 'ObjCRuntime.__Registrar__'`.**
 Should not happen - the platform bindings ship a `buildTransitive` target defaulting the app to a
-registrar that avoids it (`Registrar=dynamic` on iOS, `partial-static` on macOS), and it reaches
-your app transitively through `FFmpegKit.Net.<Variant>.Maui`. It is the .NET SDK issue
-[dotnet/macios#22071](https://github.com/dotnet/macios/issues/22071), and the iOS simulator does
-not reproduce it, so it can pass simulator tests and still crash on a phone. If your app sets
-`<Registrar>` explicitly, that value wins - and note that **NativeAOT** (`PublishAot=true`)
-requires the managed static registrar, so a NativeAOT app must choose its own `Registrar` and this
-crash is unfixed there until the upstream issue is. `Registrar=static` avoids it and is lighter
-than `dynamic`.
+registrar that avoids it, and it reaches your app transitively through `FFmpegKit.Net.<Variant>`
+and `FFmpegKit.Net.<Variant>.Maui`. If your app sets `<Registrar>` explicitly, that value wins.
+
+- **iOS:** the .NET SDK issue [dotnet/macios#22071](https://github.com/dotnet/macios/issues/22071).
+  The binding defaults to `Registrar=dynamic`. The iOS simulator does not reproduce the crash, so
+  an app can pass simulator tests and still crash on a phone. **NativeAOT** (`PublishAot=true`)
+  requires the managed static registrar, so a NativeAOT iOS app must choose its own `Registrar`
+  and this crash is unfixed there until the upstream issue is. `Registrar=static` avoids it and is
+  lighter than `dynamic`.
+- **macOS:** the SDK's Release default, `managed-static`, crashes untrimmed and partly trimmed apps
+  on SDKs without the fix for [dotnet/macios#21636](https://github.com/dotnet/macios/issues/21636).
+  From Mac `8.1.3.3` the binding picks the registrar by how much the app trims: `partial-static`
+  when nothing is trimmed, the SDK's own choice with `TrimMode=full` (the `dotnet new macos`
+  Release setting) and for NativeAOT, and `static` when a Release build trims partly. Before that
+  it was `partial-static` for every app, which failed to link trimmed Release builds with
+  `_OBJC_CLASS_$_CIFilter`; see the
+  [Mac 8.1.3.3 release note](https://github.com/sbokatuk/FFmpegKit.Mac/blob/main/docs/release-notes/8.1.3.3.md).
 
 **Log or progress callbacks touch the UI and crash.** Both arrive on an FFmpegKit worker
 thread. `IProgress<T>` created as `new Progress<T>(...)` on the UI thread marshals itself;
