@@ -15,8 +15,8 @@
       The FFmpeg number in this repository's own version. Not read by anything that talks to
       nuget.org - it only feeds VersionPrefix below and the beta version in pr.yml. It follows the
       newest FFmpeg any platform binding ships, not all of them: the bindings move independently,
-      so a platform can sit on an older FFmpeg. As of 8.1.3.1 that is Android 8.1.3, iOS and Mac
-      8.1.2. The release note states the FFmpeg version per platform.
+      so a platform can sit on an older FFmpeg. As of 8.1.3.2 all three ship FFmpeg 8.1.3 again.
+      The release note states the FFmpeg version per platform.
     -->
     <FFmpegVersion>8.1.3</FFmpegVersion>
 
@@ -28,14 +28,14 @@
       not change what this repository packs until this pin is bumped deliberately.
     -->
     <FFmpegKitAndroidPackageVersion>8.1.3.1</FFmpegKitAndroidPackageVersion>
-    <FFmpegKitIosPackageVersion>8.1.2.3</FFmpegKitIosPackageVersion>
-    <FFmpegKitMacPackageVersion>8.1.2.2</FFmpegKitMacPackageVersion>
+    <FFmpegKitIosPackageVersion>8.1.3.2</FFmpegKitIosPackageVersion>
+    <FFmpegKitMacPackageVersion>8.1.3.3</FFmpegKitMacPackageVersion>
 
     <!--
       Belongs to this repository, not to either external binding. Increments whenever the
       cross-platform layer or the MAUI package changes while FFmpegVersion stays put.
     -->
-    <FFmpegKitBindingRevision>1</FFmpegKitBindingRevision>
+    <FFmpegKitBindingRevision>2</FFmpegKitBindingRevision>
     <VersionPrefix>$(FFmpegVersion).$(FFmpegKitBindingRevision)</VersionPrefix>
 
     <!--

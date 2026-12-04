@@ -13,7 +13,7 @@
 - It builds **no native code and no bindings**. The platform bindings are consumed as already-published
   NuGet packages from sbokatuk/FFmpegKit.Android, sbokatuk/FFmpegKit.iOS and sbokatuk/FFmpegKit.Mac,
   pinned to exact versions in `Directory.Build.props`.
-- Version = `$(FFmpegVersion).$(FFmpegKitBindingRevision)` (8.1.3 + 1 → `VersionPrefix` 8.1.3.1). The revision
+- Version = `$(FFmpegVersion).$(FFmpegKitBindingRevision)` (8.1.3 + 2 → `VersionPrefix` 8.1.3.2). The revision
   belongs to this repository only; the three binding pins version independently of it and of each other.
 - The GitHub repository is spelled `FFMpegKit.Net`, but every in-repo reference — solution, package ids,
   URLs — writes `FFmpegKit.Net`. Keep it that way.
@@ -65,8 +65,8 @@
   copy and must not cross-contaminate.
 - `Nullable`, `ImplicitUsings` and `GenerateDocumentationFile` are on in `src`. `CheckEolTargetFramework=false`
   is deliberate: net8 ships on purpose.
-- The iOS/macOS Registrar workaround (dotnet/macios#22071) lives in the binding repositories and reaches apps
-  transitively — do not re-implement it here.
+- The iOS/macOS Registrar workarounds (dotnet/macios#22071 on iOS, #21636 on macOS) live in the binding repositories and reach apps
+  transitively — do not re-implement them here.
 
 ## CI and release flow
 
@@ -94,9 +94,9 @@
 - Touching packaging, pins or a `.csproj`: pack first, then run PackageTests, and update the pins mirrored in
   `tests/FFmpegKit.Net.PackageTests/Packages.cs`.
 - Touching the client's platform code: run the device tiers, which take `[VARIANT] VERSION [TARGET_FRAMEWORK]`:
-  - `FFMPEGKIT_DEVICE_RID=android-arm64 ./.github/scripts/run-device-tests.sh Video 8.1.3.1 net9.0-android35.0`
-  - `./.github/scripts/run-simulator-tests.sh Video 8.1.3.1 net9.0-ios18.0`
-  - `./.github/scripts/run-mac-host-tests.sh Video 8.1.3.1 net9.0-macos15.0`
+  - `FFMPEGKIT_DEVICE_RID=android-arm64 ./.github/scripts/run-device-tests.sh Video 8.1.3.2 net9.0-android35.0`
+  - `./.github/scripts/run-simulator-tests.sh Video 8.1.3.2 net9.0-ios18.0`
+  - `./.github/scripts/run-mac-host-tests.sh Video 8.1.3.2 net9.0-macos15.0`
 
 ## Hard rules
 

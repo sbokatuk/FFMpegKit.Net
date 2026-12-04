@@ -56,7 +56,8 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
-    <SupportedOSPlatformVersion>13.0</SupportedOSPlatformVersion>
+    <!-- FFmpegKit's 8.1.3 iOS frameworks declare 15.0; lower would only earn FFMPEGKIT001. -->
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <!--
       The smoke tests report through stdout, which the runner script streams back with
       `simctl launch` in console-pty mode. Quietening the Mono logger keeps that stream to the

@@ -38,10 +38,11 @@
       FFmpegKit's native Android payload requires minSdkVersion 24, but this sample previews the
       result with CommunityToolkit's MediaElement, which requires 26. The sample therefore takes
       the higher floor; a consuming app that does not use MediaElement can still target 24.
-      12.2 is the floor the .NET 9 iOS SDK enforces.
+      On iOS the floor is FFmpegKit's: the 8.1.3 frameworks declare iOS 15.0, above the 12.2 the
+      .NET 9 iOS SDK enforces, and the iOS package warns FFMPEGKIT001 for an app set any lower.
     -->
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26.0</SupportedOSPlatformVersion>
-    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">12.2</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 
     <!--
       The other half of the same story. FFmpegKit's Android payload carries arm64-v8a and x86_64
