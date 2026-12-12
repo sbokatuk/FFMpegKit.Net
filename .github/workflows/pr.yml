@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     # Forked pull requests get no OIDC token for this repository, so the exchange would fail with
     # a confusing error. Those PRs still build and test; only the publish step is skipped.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '[skip beta]')
     # Must match the Environment on the nuget.org trusted publishing policy for this workflow.
     environment: nuget.org
     permissions:
