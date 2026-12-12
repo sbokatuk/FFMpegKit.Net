@@ -130,6 +130,7 @@ jobs:
           dotnet nuget push "artifacts/*.nupkg" \
             --source https://api.nuget.org/v3/index.json \
             --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
+            --timeout 2700 \
             --skip-duplicate
 
       - name: Compose release notes
