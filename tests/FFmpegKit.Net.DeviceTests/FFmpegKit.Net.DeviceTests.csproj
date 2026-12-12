@@ -105,4 +105,9 @@
     <PackageReference Include="FFmpegKit.Net.$(FFmpegKitVariant)" Version="$(FFmpegKitPackageVersion)" />
   </ItemGroup>
 
+  <!-- dotnet/runtime#139072: use the last correctly signed runtime for the affected arm64 app build. -->
+  <ItemGroup Condition="'$(NETCoreSdkVersion)' == '10.0.405' and (('$(TargetFramework)' == 'net10.0-ios26.0' and '$(RuntimeIdentifier)' == 'iossimulator-arm64') or ('$(TargetFramework)' == 'net10.0-macos26.0' and '$(RuntimeIdentifier)' == 'osx-arm64'))">
+    <FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="10.0.15" />
+  </ItemGroup>
+
 </Project>
